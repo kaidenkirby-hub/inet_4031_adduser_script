@@ -53,8 +53,8 @@ def main():
         cmd = "/usr/sbin/adduser --disabled-password --gecos '%s' %s" % (gecos,username)
 
           # UNCOMMENT THESE LINES WHEN READY TO ACTUALLY CREATE USERS
-        # print(cmd)
-        # os.system(cmd)
+        print(cmd)
+        os.system(cmd)
         
         # Print status message indicating we're setting the password
         print("==> Setting the password for %s..." % (username))
@@ -64,8 +64,8 @@ def main():
         cmd = "/bin/echo -ne '%s\n%s' | /usr/bin/sudo /usr/bin/passwd %s" % (password,password,username)
 
          # UNCOMMENT THESE LINES WHEN READY TO ACTUALLY SET PASSWORDS
-        # print(cmd)
-        # os.system(cmd)
+        print(cmd)
+        os.system(cmd)
         
         # Loop through each group this user should be added to
         for group in groups:
@@ -76,8 +76,8 @@ def main():
                 print("==> Assigning %s to the %s group..." % (username,group))
                 # Build the adduser command to add this user to the group
                 cmd = "/usr/sbin/adduser %s %s" % (username,group)
-                #print(cmd)
-                #os.system(cmd)
+                print(cmd)
+                os.system(cmd)
 
 if __name__ == '__main__':
     main()
